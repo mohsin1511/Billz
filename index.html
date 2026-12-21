@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<title>Billzo — GST billing, stock and reports for Indian shops</title>
+<meta name="description" content="Billzo: GST invoicing, POS, inventory and reports for small and medium businesses in India.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5ff;--card:#fff;--ink:#1a1730;--mute:#625f80;--line:#e3e0f5;--navy:#0d0b1f;--teal:#7c5cff;--amber:#c8f31d;--glass:rgba(255,255,255,.08);--h:'Space Grotesk','Trebuchet MS',sans-serif;--b:'Inter','Segoe UI',Arial,sans-serif}
+[data-theme=dark]{--bg:#0a0918;--card:#14122b;--ink:#dbe5f3;--mute:#9a97bd;--line:#26224a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--b);color:var(--ink);background:var(--bg);transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--h);line-height:1.1;color:var(--ink)}
+a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid #8f7bff;outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:20}
+header{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1060px,94%);z-index:10;background:rgba(15,29,50,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff1f;border-radius:14px;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 18px}
+.logo{font:800 1.3rem var(--h);text-decoration:none;color:#fff}.logo span{color:var(--amber)}
+nav{display:flex;gap:20px;align-items:center}nav a{text-decoration:none;font-size:.95rem;opacity:.8;transition:.2s}nav a:hover{opacity:1}
+.btn{display:inline-block;background:var(--teal);color:#fff;font:700 1rem var(--h);padding:13px 24px;border-radius:10px;border:0;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--teal)}
+.btn.alt{background:transparent;border:1.5px solid #ffffff55;color:#fff}
+nav .btn{padding:8px 16px}
+#th{background:none;border:1px solid #ffffff44;color:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:1rem}
+/* hero */
+.hero{background:#080716;color:#fff;position:relative;overflow:hidden;padding:150px 0 90px}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#7c5cff;top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:#ff5fa2;right:-60px;top:40px;animation-delay:-5s}
+.b3{width:280px;height:280px;background:#c8f31d;bottom:-140px;left:42%;opacity:.3;animation-delay:-9s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--glass);border:1px solid #ffffff22;border-radius:30px;padding:5px 14px;font-size:.88rem;margin-bottom:20px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#3ddc97;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #3ddc9722}}
+.hero h1{color:#fff;font-size:clamp(2.3rem,5.2vw,3.8rem);font-weight:800;letter-spacing:-.025em}
+.grad{background:linear-gradient(100deg,#3ddc97,var(--amber),#7ea6ff,#3ddc97);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.hero p.lead{margin:20px 0 28px;font-size:1.15rem;color:#b0adce;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.inv{background:rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff26;border-radius:16px;overflow:hidden;animation:bob 6s ease-in-out infinite;box-shadow:0 30px 60px -25px #000}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.inv-top{padding:12px 18px;display:flex;justify-content:space-between;font:600 .92rem var(--h);border-bottom:1px solid #ffffff1a}
+.inv-top span:last-child{color:var(--amber)}
+.inv table{width:100%;border-collapse:collapse;font-size:.93rem}
+.inv th{text-align:left;font-weight:600;color:#9a97bd;padding:9px 12px;font-size:.82rem}
+.inv td{padding:8px 12px;border-top:1px solid #ffffff12}.n{text-align:right!important}
+.inv input{width:54px;padding:5px;border:1px solid #ffffff33;background:#ffffff10;color:#fff;border-radius:6px;font:inherit;text-align:center}
+.tot{padding:14px 18px;display:grid;gap:3px;font-size:.93rem;color:#b0adce}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font:800 1.5rem var(--h);color:#fff;border-top:1px solid #ffffff30;padding-top:8px;margin-top:4px}
+.tot .g span:last-child{color:#3ddc97}
+.mq{background:var(--card);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;color:var(--mute);font:600 1rem var(--h)}
+.mq div{display:flex;gap:60px;width:max-content;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:84px 0}
+.sec-h{max-width:620px;margin-bottom:40px}.sec-h h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.015em}.sec-h p{margin-top:10px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;--x:50%;--y:50%}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x) var(--y),#7c5cff26,transparent 60%);opacity:0;transition:opacity .3s}
+.c:hover::before{opacity:1}
+.c>*{position:relative}
+.c h3{font-size:1.35rem;margin:10px 0 6px}.c p{color:var(--mute)}
+.c .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#ff5fa2);display:grid;place-items:center;color:#fff;font:800 1.2rem var(--h)}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}
+.mini{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:16px}
+.mini i{flex:1;background:linear-gradient(var(--teal),#ff5fa2);border-radius:4px 4px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.in .mini i{height:var(--v)}
+/* stats */
+.stats{background:var(--navy);color:#fff;padding:60px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font:800 clamp(2rem,4vw,3rem) var(--h);color:#3ddc97}.stats span{color:#b0adce}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;counter-increment:s}
+.steps h3::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy);margin-right:10px;font-size:1rem}
+.steps{counter-reset:s}.steps p{color:var(--mute);margin-top:8px}
+/* pricing */
+.tg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:4px;margin-bottom:28px}
+.tg button{border:0;background:none;color:var(--mute);padding:8px 20px;border-radius:26px;font:700 .95rem var(--h);cursor:pointer;transition:.25s}
+.tg button.on{background:var(--teal);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .3s}
+.plan:hover{transform:translateY(-6px)}
+.plan.pop{border:2px solid var(--teal);box-shadow:0 20px 50px -24px var(--teal)}
+.plan h3{font-size:1.25rem}.price{font:800 2.5rem var(--h);margin:8px 0 2px}.price small{font:400 .95rem var(--b);color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:16px 0 22px}.plan li{padding:5px 0 5px 26px;position:relative}
+.plan li::before{content:"";position:absolute;left:3px;top:12px;width:10px;height:6px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.plan .btn{width:100%;text-align:center;background:var(--teal)}
+.tag{display:inline-block;background:var(--amber);color:var(--navy);font:700 .8rem var(--h);padding:2px 10px;border-radius:20px;margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font:700 1.05rem var(--h);cursor:pointer}details p{margin-top:8px;color:var(--mute)}
+details[open]{animation:op .3s}@keyframes op{from{opacity:.4;transform:translateY(-4px)}}
+.cta-s{background:linear-gradient(120deg,#7c5cff,#ff5fa2);color:#fff;padding:70px 0}
+.cta-s .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.cta-s h2{color:#fff;font-size:2.1rem}
+form{display:grid;gap:12px}label{font-weight:600;font-size:.93rem}
+.f,select,textarea{width:100%;padding:11px 12px;border:0;border-radius:8px;font:inherit;background:#fff;color:#1a1730;margin-top:4px}
+textarea{min-height:80px;resize:vertical}
+.cta-s .btn{background:var(--navy)}
+#ok{display:none;background:#fff;color:#5b3df0;padding:14px;border-radius:8px;font-weight:600}
+footer{background:#080716;color:#9a97bd;padding:30px 0;font-size:.92rem}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.hero .wrap,.cta-s .wrap,.plans,.steps{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}.stats .wrap{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}.inv{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.mini i{height:var(--v)}html{scroll-behavior:auto}}
+.stage{position:relative}
+.chip{position:absolute;z-index:2;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff2e;border-radius:30px;padding:8px 14px;font:600 .85rem var(--h);color:#fff;white-space:nowrap;box-shadow:0 14px 30px -14px #000;animation:chipf 5s ease-in-out infinite}
+.c1{top:-20px;right:-12px}.c2{bottom:80px;left:-30px;animation-delay:-2.5s}
+@keyframes chipf{50%{translate:0 -8px}}
+@keyframes bob{50%{translate:0 -10px}}
+.inv{transition:transform .15s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.hero .pill{animation:rise .8s both}.hero h1{animation:rise .9s .1s both}.hero p.lead{animation:rise .9s .25s both}.hero .cta{animation:rise .9s .4s both}
+#glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(#7c5cff2e,transparent 65%);pointer-events:none;z-index:0;transition:transform .12s linear}
+.btn{overflow:hidden;background:linear-gradient(135deg,#7c5cff,#ff5fa2)}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover::after{transform:translateX(120%)}
+.c,.plan,details,.steps div{border-radius:26px}
+.hero h1{letter-spacing:-.035em}
+@media(max-width:860px){.chip{display:none}}
+.logo{display:inline-flex;align-items:center;gap:9px}.logo .lg{width:34px;height:34px}
+.ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.orbit{position:absolute;inset:-70px;width:calc(100% + 140px);height:calc(100% + 140px);animation:spin 50s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inv{position:relative;z-index:1}
+.shop{display:block;width:240px;margin-top:26px;animation:bob 6s ease-in-out infinite}
+@media(max-width:860px){.orbit{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgg)"/><path d="M12 12a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v26l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#fff"/><path d="M17 17h14L17 29h14" fill="none" stroke="#7c5cff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4.5" fill="#c8f31d"/></svg><span class="wm">Bill<span>zo</span></span></a>
+<nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="login.html">Log in</a><button id="th" aria-label="Switch light or dark theme">◐</button><a class="btn" href="#contact">Get a demo</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div>
+<div class="wrap">
+<div>
+<div class="pill"><i></i>Trusted by shops across India</div>
+<h1>Bill faster. Stock smarter. <span class="grad">Grow without the paperwork.</span></h1>
+<p class="lead">Billzo gives Indian shops, wholesalers and small manufacturers GST invoicing, POS, inventory and reports in one fast app.</p>
+<div class="cta"><a class="btn" href="login.html">Try the app</a><a class="btn alt" href="#features">See features</a></div>
+</div>
+<div class="stage"><svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" fill="none" stroke="#ffffff30" stroke-dasharray="4 8"/><circle cx="200" cy="200" r="150" fill="none" stroke="#ffffff1c"/><circle cx="390" cy="200" r="7" fill="#c8f31d"/><circle cx="50" cy="200" r="5" fill="#ff5fa2"/><circle cx="200" cy="50" r="4" fill="#7c5cff"/><circle cx="200" cy="390" r="5" fill="#3ddc97"/></svg><div class="chip c1">✓ Payment received · ₹12,480 via UPI</div><div class="chip c2">⚠ Cooking oil: only 8 left</div><div class="inv" aria-label="Live invoice example">
+<div class="inv-top"><span>Invoice #INV-0142</span><span>Edit a quantity</span></div>
+<table><thead><tr><th>Item</th><th>Qty</th><th class="n">Rate ₹</th><th class="n">GST</th><th class="n">Amount ₹</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="tot">
+<div><span>Subtotal</span><span id="sub"></span></div><div><span>CGST</span><span id="cg"></span></div><div><span>SGST</span><span id="sg"></span></div>
+<div class="g"><span>Total</span><span id="tot"></span></div>
+</div></div></div>
+</div></div>
+
+<div class="mq" aria-hidden="true"><div><span>GST invoices</span><span>Barcode POS</span><span>Batch and expiry</span><span>WhatsApp billing</span><span>GSTR-1 reports</span><span>Offline mode</span><span>Multi-store</span><span>UPI payments</span>
+<span>GST invoices</span><span>Barcode POS</span><span>Batch and expiry</span><span>WhatsApp billing</span><span>GSTR-1 reports</span><span>Offline mode</span><span>Multi-store</span><span>UPI payments</span></div></div>
+
+<section id="features"><div class="wrap">
+<div class="sec-h rv"><h2>Everything a counter needs, in one app</h2><p>Four tools that share the same data, so every sale updates your stock and reports instantly.</p></div>
+<div class="bento">
+<div class="c s4 rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><h3>GST invoicing</h3><p>Tax invoices, quotations and credit notes with HSN codes and automatic CGST, SGST or IGST. Share on WhatsApp or print in one tap.</p>
+<div class="mini"><i style="--v:40%"></i><i style="--v:65%"></i><i style="--v:50%"></i><i style="--v:85%"></i><i style="--v:70%"></i><i style="--v:100%"></i><i style="--v:78%"></i></div></div>
+<div class="c s2 rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></div><h3>Point of sale</h3><p>Scan barcodes, take cash, UPI or card. Keeps working offline.</p></div>
+<div class="c s2 rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Inventory</h3><p>Stock by item and godown, batch and expiry, and alerts before you run out.</p></div>
+<div class="c s4 rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></svg></div><h3>Reports</h3><p>Daily sales, profit and loss, party-wise dues and GSTR-1 data ready for your accountant. Export to Excel or PDF.</p>
+<div class="mini"><i style="--v:55%"></i><i style="--v:45%"></i><i style="--v:75%"></i><i style="--v:60%"></i><i style="--v:90%"></i><i style="--v:82%"></i><i style="--v:100%"></i></div></div>
+</div></div></section>
+
+<div class="stats"><div class="wrap">
+<div><b data-to="25000" data-s="+">0</b><span>Businesses billing</span></div>
+<div><b data-to="4" data-s="M+">0</b><span>Invoices created</span></div>
+<div><b data-to="30" data-s=" sec">0</b><span>To share a bill</span></div>
+<div><b data-to="99" data-s="%">0</b><span>Uptime</span></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+<div class="sec-h rv"><h2>Set up in an afternoon</h2><p>Most shops are billing on the same day they sign up.</p></div>
+<div class="steps">
+<div class="rv"><h3>Add your items</h3><p>Import a spreadsheet or type items in with prices, GST rates and opening stock.</p></div>
+<div class="rv"><h3>Start billing</h3><p>Pick a customer, add items and share the invoice. Stock reduces automatically.</p></div>
+<div class="rv"><h3>Check your numbers</h3><p>See today's sales, pending payments and what to reorder on the dashboard.</p></div>
+</div></div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap">
+<div class="sec-h rv"><h2>Simple pricing</h2><p>Prices are examples for this project demo.</p></div>
+<div class="tg rv" role="group" aria-label="Billing period"><button class="on" id="pm">Monthly</button><button id="py">Yearly, save 20%</button></div>
+<div class="plans">
+<div class="plan rv"><h3>Starter</h3><div class="price">₹<span data-m="399" data-y="319">399</span><small> / month</small></div><p>For a single counter.</p><ul><li>1 user, 1 store</li><li>GST invoices</li><li>Basic stock tracking</li></ul><a class="btn" href="#contact">Choose Starter</a></div>
+<div class="plan pop rv"><span class="tag">Most chosen</span><h3>Business</h3><div class="price">₹<span data-m="799" data-y="639">799</span><small> / month</small></div><p>For growing shops.</p><ul><li>3 users, 2 stores</li><li>POS with barcode</li><li>Batch and expiry</li><li>GSTR-1 reports</li></ul><a class="btn" href="#contact">Choose Business</a></div>
+<div class="plan rv"><h3>Enterprise</h3><div class="price">₹<span data-m="1499" data-y="1199">1499</span><small> / month</small></div><p>For multi-branch trade.</p><ul><li>10 users, 5 stores</li><li>Staff permissions</li><li>Priority support</li></ul><a class="btn" href="#contact">Choose Enterprise</a></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px">
+<div class="sec-h rv"><h2>Common questions</h2></div>
+<details class="rv"><summary>Can I use it without internet?</summary><p>Yes. Billing and stock updates work offline and sync when the connection returns.</p></details>
+<details class="rv"><summary>Does it support e-invoicing and e-way bills?</summary><p>Business and Enterprise plans generate the data needed for e-invoices and e-way bills.</p></details>
+<details class="rv"><summary>Can I move my data from another app?</summary><p>You can import items and parties from an Excel or CSV file.</p></details>
+<details class="rv"><summary>Is my data safe?</summary><p>Data is encrypted and backed up daily. You can export a full copy at any time.</p></details>
+</div></section>
+
+<div class="cta-s" id="contact"><div class="wrap">
+<div><h2>Book a free demo</h2><p style="margin-top:12px;opacity:.9;max-width:40ch">Tell us about your business and we will show you how Billzo fits it. We reply within one working day.</p><svg class="shop" viewBox="0 0 220 150" aria-hidden="true"><rect x="30" y="60" width="160" height="82" rx="6" fill="#ffffff2a"/><path d="M18 60l14-36h156l14 36z" fill="#fff"/><path d="M42 24h24l-4 36H38zM90 24h24l-2 36H92zM138 24h24l4 36h-26z" fill="#c8f31d"/><rect x="46" y="84" width="44" height="58" rx="4" fill="#0d0b1f"/><rect x="108" y="82" width="66" height="36" rx="5" fill="#ffffff55"/><circle cx="158" cy="130" r="10" fill="#c8f31d"/><path d="M154 130h8M158 126v8" stroke="#0d0b1f" stroke-width="2" stroke-linecap="round"/></svg></div>
+<form id="cf" novalidate>
+<div><label for="nm">Your name</label><input class="f" id="nm"></div>
+<div><label for="ph">Phone number</label><input class="f" id="ph" inputmode="tel"></div>
+<div><label for="bt">Business type</label><select id="bt"><option>Retail shop</option><option>Wholesale</option><option>Manufacturing</option><option>Services</option></select></div>
+<p id="err" style="display:none;background:#fff;color:#b3261e;padding:8px 12px;border-radius:8px" role="alert">Enter your name and a 10-digit phone number.</p>
+<button class="btn" type="submit">Book my demo</button>
+<div id="ok" role="status"></div>
+</form></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Billzo. Student internship project.</span><span>HTML, CSS and JavaScript</span></div></footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+/* theme */
+var rt=document.documentElement;
+try{var t=localStorage.getItem('bbt');if(t)rt.dataset.theme=t}catch(e){}
+$('th').onclick=function(){var n=rt.dataset.theme==='dark'?'light':'dark';rt.dataset.theme=n;try{localStorage.setItem('bbt',n)}catch(e){}};
+/* progress bar */
+addEventListener('scroll',function(){var h=document.documentElement;$('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
+ var el=e.target,to=+el.dataset.to,st=performance.now();
+ (function f(n){var p=Math.min(1,(n-st)/1600),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-IN')+el.dataset.s;if(p<1)requestAnimationFrame(f)})(st)})},{threshold:.6});
+document.querySelectorAll('[data-to]').forEach(function(el){co.observe(el)});
+/* bento spotlight */
+document.querySelectorAll('.c').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+/* pricing toggle */
+function per(y){$('pm').classList.toggle('on',!y);$('py').classList.toggle('on',y);
+ document.querySelectorAll('[data-m]').forEach(function(el){var a=+el.textContent,b=+(y?el.dataset.y:el.dataset.m),st=performance.now();
+ (function f(n){var p=Math.min(1,(n-st)/500);el.textContent=Math.round(a+(b-a)*p);if(p<1)requestAnimationFrame(f)})(st)})}
+$('pm').onclick=function(){per(false)};$('py').onclick=function(){per(true)};
+/* live invoice */
+var items=[{n:"Basmati rice 5 kg",q:2,r:540,g:5},{n:"Cooking oil 1 L",q:3,r:165,g:5},{n:"Steel tiffin box",q:1,r:420,g:12}];
+var shown={sub:0,cg:0,sg:0,tot:0};
+function inr(x){return '₹'+x.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+items.forEach(function(it,i){var tr=document.createElement('tr');
+ tr.innerHTML='<td>'+it.n+'</td><td><input type="number" min="0" value="'+it.q+'" aria-label="Quantity of '+it.n+'"></td><td class="n">'+it.r+'</td><td class="n">'+it.g+'%</td><td class="n" id="a'+i+'"></td>';
+ tr.querySelector('input').addEventListener('input',function(e){it.q=Math.max(0,+e.target.value||0);calc()});$('rows').appendChild(tr)});
+function tween(id,to){var from=shown[id],st=performance.now();shown[id]=to;
+ (function f(n){var p=Math.min(1,(n-st)/450),v=from+(to-from)*(1-Math.pow(1-p,3));$(id).textContent=inr(v);if(p<1)requestAnimationFrame(f)})(st)}
+function calc(){var s=0,t=0;items.forEach(function(it,i){var a=it.q*it.r;s+=a;t+=a*it.g/100;$('a'+i).textContent=a.toLocaleString('en-IN')});
+ tween('sub',s);tween('cg',t/2);tween('sg',t/2);tween('tot',s+t)}
+calc();
+/* cursor glow + tilt */
+var gl=$('glow'),hero=document.querySelector('.hero'),iv=document.querySelector('.inv');
+addEventListener('mousemove',function(e){gl.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+hero.addEventListener('mousemove',function(e){var r=iv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;iv.style.transform='perspective(900px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg)'});
+hero.addEventListener('mouseleave',function(){iv.style.transform=''});
+/* contact */
+$('cf').addEventListener('submit',function(e){e.preventDefault();
+ var n=$('nm').value.trim(),p=$('ph').value.replace(/\D/g,'');
+ if(!n||p.length!==10){$('err').style.display='block';$('ok').style.display='none';return}
+ $('err').style.display='none';$('ok').textContent='Thanks, '+n+'. We will call you on '+p+' within one working day.';$('ok').style.display='block';this.reset()});
+</script>
+</body>
+</html>

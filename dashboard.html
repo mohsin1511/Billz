@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<title>Dashboard — Billzo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d0b1f;--mute:#625f80;--line:#e3e0f5;--teal:#7c5cff;--amber:#c8f31d;--red:#b3261e}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'Inter','Segoe UI',Arial,sans-serif;color:#1a1730;background:#f6f5ff}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--navy)}
+header{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 22px;height:60px}
+.logo{font:800 1.3rem 'Space Grotesk',sans-serif;color:#fff;text-decoration:none}.logo span{color:var(--amber)}
+header div{font-size:.92rem;display:flex;gap:16px;align-items:center}
+header button{background:none;border:1px solid #fff4;color:#fff;border-radius:5px;padding:5px 12px;cursor:pointer;font:inherit}
+.tabs{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:0 18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 16px;font:700 .98rem 'Space Grotesk',sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--navy);border-color:var(--teal)}
+main{max-width:1060px;margin:0 auto;padding:24px 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+.stat span{color:var(--mute);font-size:.88rem}.stat b{display:block;font:800 1.6rem 'Space Grotesk',sans-serif;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px;overflow-x:auto}
+.card h2{font-size:1.15rem;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{text-align:left;color:var(--mute);font-size:.85rem;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line)}.r{text-align:right}
+.low{color:var(--red);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.row div{flex:1;min-width:120px}
+label{font-weight:600;font-size:.88rem;display:block}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:3px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:700 .95rem 'Space Grotesk',sans-serif;cursor:pointer}
+.btn.s{background:#fff;color:var(--navy);border:1px solid var(--line);padding:5px 10px;font-size:.85rem}
+.btn:hover{filter:brightness(.93)}
+.bars{display:flex;gap:10px;align-items:flex-end;height:160px;padding-top:24px}
+.bars em{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:.72rem;font-style:normal;color:var(--mute)}
+.bars div{flex:1;background:var(--teal);border-radius:4px 4px 0 0;position:relative;min-height:3px}
+.bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.75rem;color:var(--mute)}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 20px;border-radius:6px;display:none}
+.pane{display:none}.pane.on{display:block;animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.stat{transition:transform .2s,box-shadow .2s}.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px -16px #0d0b1f}
+.stat b{animation:pop .5s ease}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.bars div{transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1)}@keyframes grow{from{transform:scaleY(0)}}
+tbody tr{transition:background .15s}tbody tr:hover{background:#7c5cff12}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid #8f7bff;outline-offset:2px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+@media print{header,.tabs,.btn,#msg{display:none}}
+body{background:radial-gradient(900px 400px at 85% -5%,#7c5cff1f,transparent),radial-gradient(700px 360px at 0 0,#ff5fa21a,transparent),#f6f5ff;background-attachment:fixed}
+header{background:linear-gradient(120deg,#0d0b1f,#241a5c)}
+.tabs{background:transparent;border:0;padding:14px 18px 0;gap:6px}
+.tabs button{border-radius:30px;border:0;padding:10px 18px}
+.tabs button.on{background:#0d0b1f;color:#fff}
+.stat,.card{border-radius:18px;box-shadow:0 10px 30px -22px #0d0b1f}
+.stat b{background:linear-gradient(120deg,#7c5cff,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(135deg,#7c5cff,#ff5fa2);border-radius:10px}
+.bars div{background:linear-gradient(#7c5cff,#ff5fa2)}
+.logo{display:inline-flex;align-items:center;gap:9px}.logo .lg{width:34px;height:34px}
+</style></head><body>
+<header><a class="logo" href="index.html"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgg)"/><path d="M12 12a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v26l-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#fff"/><path d="M17 17h14L17 29h14" fill="none" stroke="#7c5cff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="38" cy="10" r="4.5" fill="#c8f31d"/></svg><span class="wm">Bill<span>zo</span></span></a><div><span id="who"></span><button id="rs">Reset demo data</button><button id="out">Log out</button></div></header>
+<nav class="tabs" id="tabs">
+<button class="on" data-p="ov">Overview</button><button data-p="bill">New invoice</button><button data-p="stock">Inventory</button><button data-p="list">Invoices</button>
+</nav>
+<main>
+<section class="pane on" id="ov">
+<div class="stats"><div class="stat"><span>Total sales</span><b id="s1"></b></div><div class="stat"><span>Invoices</span><b id="s2"></b></div><div class="stat"><span>GST collected</span><b id="s3"></b></div><div class="stat"><span>Low stock items</span><b id="s4"></b></div></div>
+<div class="card"><h2>Sales in the last 7 days</h2><div class="bars" id="bars"></div><div style="height:22px"></div></div>
+<div class="card"><h2>Top selling items</h2><table><thead><tr><th>Item</th><th class="r">Qty sold</th><th class="r">Revenue</th></tr></thead><tbody id="top"></tbody></table></div>
+<div class="card"><h2>Top customers</h2><table><thead><tr><th>Customer</th><th class="r">Invoices</th><th class="r">Total billed</th></tr></thead><tbody id="tc"></tbody></table></div>
+</section>
+
+<section class="pane" id="bill">
+<div class="card"><h2>Create invoice</h2>
+<div class="row"><div><label for="cu">Customer name</label><input id="cu" placeholder="Walk-in customer"></div></div>
+<div class="row"><div style="flex:2"><label for="it">Item</label><select id="it"></select></div><div><label for="qt">Quantity</label><input id="qt" type="number" min="1" value="1"></div><div style="flex:0"><button class="btn" id="add">Add</button></div></div>
+<table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">GST</th><th class="r">Amount</th><th></th></tr></thead><tbody id="cart"></tbody></table>
+<p style="margin:14px 0;text-align:right">Subtotal <b id="cs"></b> · GST <b id="ct"></b> · Total <b id="cg" style="font-size:1.2rem"></b></p>
+<div style="text-align:right"><button class="btn" id="gen">Generate invoice</button></div>
+</div></section>
+
+<section class="pane" id="stock">
+<div class="card"><h2>Add item</h2>
+<div class="row"><div style="flex:2"><label for="an">Name</label><input id="an"></div><div><label for="ap">Price ₹</label><input id="ap" type="number" min="0"></div><div><label for="ag">GST %</label><select id="ag"><option>0</option><option>5</option><option selected>12</option><option>18</option><option>28</option></select></div><div><label for="as">Stock</label><input id="as" type="number" min="0"></div><div style="flex:0"><button class="btn" id="ai">Save item</button></div></div></div>
+<div class="card"><h2>Stock list</h2><input id="sq" placeholder="Search items" aria-label="Search items" style="max-width:260px;margin-bottom:10px"><table><thead><tr><th>Item</th><th class="r">Price</th><th class="r">GST</th><th class="r">In stock</th><th></th></tr></thead><tbody id="st"></tbody></table></div>
+</section>
+
+<section class="pane" id="list"><div class="card"><h2>All invoices</h2>
+<table><thead><tr><th>No.</th><th>Date</th><th>Customer</th><th class="r">Total</th><th></th></tr></thead><tbody id="iv"></tbody></table></div></section>
+</main>
+<div id="msg" role="status"></div>
+<script>
+var who=null;try{who=sessionStorage.getItem('bb')}catch(e){}
+if(!who){location.href='login.html'}
+document.getElementById('who').textContent=who||'';
+function seed(){
+ var it=[['Basmati rice 5 kg',540,5,42],['Cooking oil 1 L',165,5,8],['Steel tiffin box',420,12,25],['LED bulb 9W',95,12,60],['Notebook pack',180,12,5],['Tea powder 1 kg',310,5,30],['Detergent 2 kg',260,18,22],['Mobile charger',349,18,14],['School bag',799,18,9],['Water bottle 1 L',149,12,48]].map(function(a,i){return{id:i+1,n:a[0],p:a[1],g:a[2],s:a[3]}});
+ var cu=['Sharma General Store','Gupta Traders','Kaur Kirana','Mehta Stationers','Singh Electricals','Walk-in customer','Verma Sweets','Patel Hardware'];
+ var r=7,inv=[],now=Date.now();
+ function rnd(n){r=(r*9301+49297)%233280;return Math.floor(r/233280*n)}
+ for(var k=0;k<20;k++){
+  var l=[],m=1+rnd(3);
+  for(var j=0;j<m;j++){var x=it[rnd(it.length)];l.push({n:x.n,q:1+rnd(5),p:x.p,g:x.g})}
+  var s=0,t=0;l.forEach(function(c){var a=c.q*c.p;s+=a;t+=a*c.g/100});
+  var ts=now-(19-k)*0.35*864e5;
+  inv.push({no:'INV-'+(1001+k),c:cu[rnd(cu.length)],t:ts,d:new Date(ts).toLocaleDateString('en-IN'),l:l,sub:s,tax:t,tot:s+t});
+ }
+ return{items:it,inv:inv,next:21};
+}
+var D=seed();
+try{var sv=localStorage.getItem('bbdata2');if(sv)D=JSON.parse(sv)}catch(e){}
+function save(){try{localStorage.setItem('bbdata2',JSON.stringify(D))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function inr(x){return '₹'+(+x).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var m=$('msg');m.textContent=t;m.style.display='block';setTimeout(function(){m.style.display='none'},2200)}
+var cart=[];
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});$(b.dataset.p).classList.add('on')}});
+$('out').onclick=function(){try{sessionStorage.removeItem('bb')}catch(e){}location.href='login.html'};
+function render(){
+ var tot=0,tax=0,sold={};
+ D.inv.forEach(function(v){tot+=v.tot;tax+=v.tax;v.l.forEach(function(l){var o=sold[l.n]||(sold[l.n]={q:0,r:0});o.q+=l.q;o.r+=l.q*l.p})});
+ var low=D.items.filter(function(i){return i.s<=10}).length;
+ $('s1').textContent=inr(tot);$('s2').textContent=D.inv.length;$('s3').textContent=inr(tax);$('s4').textContent=low;
+ var days=[],dm={};for(var q=6;q>=0;q--){var dt=new Date(Date.now()-q*864e5),o={l:dt.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),v:0};days.push(o);dm[dt.toDateString()]=o}
+ D.inv.forEach(function(v){var o=dm[new Date(v.t||Date.now()).toDateString()];if(o)o.v+=v.tot});
+ var mx=Math.max.apply(null,days.map(function(o){return o.v}).concat([1]));
+ $('bars').innerHTML=days.map(function(o){return '<div style="height:'+Math.max(2,Math.round(o.v/mx*100))+'%" title="'+inr(o.v)+'"><em>'+(o.v?'₹'+Math.round(o.v/100)/10+'k':'')+'</em><span>'+o.l+'</span></div>'}).join('');
+ var cs={};D.inv.forEach(function(v){var o=cs[v.c]||(cs[v.c]={n:0,t:0});o.n++;o.t+=v.tot});
+ var tc=Object.keys(cs).sort(function(a,b){return cs[b].t-cs[a].t}).slice(0,5);
+ $('tc').innerHTML=tc.length?tc.map(function(k){return '<tr><td>'+esc(k)+'</td><td class="r">'+cs[k].n+'</td><td class="r">'+inr(cs[k].t)+'</td></tr>'}).join(''):'<tr><td colspan="3">No customers yet.</td></tr>';
+ var tp=Object.keys(sold).sort(function(a,b){return sold[b].r-sold[a].r}).slice(0,5);
+ $('top').innerHTML=tp.length?tp.map(function(k){return '<tr><td>'+esc(k)+'</td><td class="r">'+sold[k].q+'</td><td class="r">'+inr(sold[k].r)+'</td></tr>'}).join(''):'<tr><td colspan="3">Nothing sold yet.</td></tr>';
+ $('it').innerHTML=D.items.map(function(i){return '<option value="'+i.id+'">'+esc(i.n)+' ('+i.s+' in stock)</option>'}).join('');
+ $('st').innerHTML=D.items.filter(function(i){return i.n.toLowerCase().indexOf($('sq').value.toLowerCase())>-1}).map(function(i){return '<tr><td>'+esc(i.n)+'</td><td class="r">'+inr(i.p)+'</td><td class="r">'+i.g+'%</td><td class="r '+(i.s<=10?'low':'')+'">'+i.s+(i.s<=10?' (low)':'')+'</td><td class="r"><button class="btn s" data-d="'+i.id+'">Delete</button></td></tr>'}).join('');
+ $('iv').innerHTML=D.inv.length?D.inv.slice().reverse().map(function(v){return '<tr><td>'+v.no+'</td><td>'+v.d+'</td><td>'+esc(v.c)+'</td><td class="r">'+inr(v.tot)+'</td><td class="r"><button class="btn s" data-v="'+v.no+'">View and print</button></td></tr>'}).join(''):'<tr><td colspan="5">No invoices yet.</td></tr>';
+ var s=0,t=0;
+ $('cart').innerHTML=cart.length?cart.map(function(c,x){var a=c.q*c.p;s+=a;t+=a*c.g/100;return '<tr><td>'+esc(c.n)+'</td><td class="r">'+c.q+'</td><td class="r">'+inr(c.p)+'</td><td class="r">'+c.g+'%</td><td class="r">'+inr(a)+'</td><td class="r"><button class="btn s" data-x="'+x+'">Remove</button></td></tr>'}).join(''):'<tr><td colspan="6">Add items to start the invoice.</td></tr>';
+ $('cs').textContent=inr(s);$('ct').textContent=inr(t);$('cg').textContent=inr(s+t);
+}
+$('add').onclick=function(){
+ var it=D.items.filter(function(i){return i.id==$('it').value})[0],q=Math.floor(+$('qt').value);
+ if(!it||!(q>0))return toast('Enter a quantity of 1 or more');
+ var inC=cart.filter(function(c){return c.id===it.id}).reduce(function(a,c){return a+c.q},0);
+ if(q+inC>it.s)return toast('Only '+it.s+' in stock');
+ cart.push({id:it.id,n:it.n,q:q,p:it.p,g:it.g});render();
+};
+$('cart').onclick=function(e){var x=e.target.dataset.x;if(x!==undefined){cart.splice(+x,1);render()}};
+$('gen').onclick=function(){
+ if(!cart.length)return toast('Add at least one item');
+ var s=0,t=0;cart.forEach(function(c){var a=c.q*c.p;s+=a;t+=a*c.g/100;var it=D.items.filter(function(i){return i.id===c.id})[0];if(it)it.s-=c.q});
+ var no='INV-'+String(1000+D.next++).slice(-4).padStart(4,'0');
+ D.inv.push({no:no,c:$('cu').value.trim()||'Walk-in customer',t:Date.now(),d:new Date().toLocaleDateString('en-IN'),l:cart.slice(),sub:s,tax:t,tot:s+t});
+ cart=[];$('cu').value='';save();render();toast(no+' created');
+};
+$('ai').onclick=function(){
+ var n=$('an').value.trim(),p=+$('ap').value,s=Math.floor(+$('as').value);
+ if(!n||!(p>0)||!(s>=0)||$('as').value==='')return toast('Enter name, price and stock');
+ D.items.push({id:Date.now(),n:n,p:p,g:+$('ag').value,s:s});
+ $('an').value=$('ap').value=$('as').value='';save();render();toast('Item saved');
+};
+$('st').onclick=function(e){var d=e.target.dataset.d;if(d){D.items=D.items.filter(function(i){return i.id!=d});save();render()}};
+$('iv').onclick=function(e){
+ var no=e.target.dataset.v;if(!no)return;
+ var v=D.inv.filter(function(x){return x.no===no})[0];
+ var w=window.open('','_blank');if(!w)return toast('Allow pop-ups to view the invoice');
+ w.document.write('<title>'+v.no+'</title><body style="font:15px Arial;max-width:620px;margin:30px auto"><h2>Billzo — Tax Invoice</h2><p>'+v.no+' | '+v.d+'<br>Customer: '+esc(v.c)+'</p><table width="100%" border="1" cellspacing="0" cellpadding="6"><tr><th align="left">Item</th><th>Qty</th><th>Rate</th><th>GST</th><th>Amount</th></tr>'+v.l.map(function(l){return '<tr><td>'+esc(l.n)+'</td><td align="center">'+l.q+'</td><td align="right">'+l.p+'</td><td align="center">'+l.g+'%</td><td align="right">'+(l.q*l.p)+'</td></tr>'}).join('')+'</table><p align="right">Subtotal: '+inr(v.sub)+'<br>CGST: '+inr(v.tax/2)+'<br>SGST: '+inr(v.tax/2)+'<br><b>Total: '+inr(v.tot)+'</b></p><button onclick="print()">Print</button></body>');
+ w.document.close();
+};
+$('sq').oninput=render;
+$('rs').onclick=function(){D=seed();cart=[];save();render();toast('Demo data restored')};
+render();
+</script></body></html>
